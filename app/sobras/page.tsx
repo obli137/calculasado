@@ -1,11 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import SobrasClient from '@/components/SobrasClient'
 import SobrasIdeas from '@/components/SobrasIdeas'
 
-export const metadata = {
-  title: 'CalculaSobras: qué hacer con la carne que sobró | CalculAsado',
+export const metadata: Metadata = {
+  title: 'CalculaSobras: qué hacer con la carne que sobró',
   description:
     'Guía práctica y con humor para aprovechar las sobras del asado: sanguches, guiso, empanadas y más. Calculá kilos y elegí el destino digno.',
+  alternates: {
+    canonical: '/sobras',
+  },
 }
 
 export default function SobrasPage() {

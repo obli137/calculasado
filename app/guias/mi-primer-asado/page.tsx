@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import GuiaArticle from '@/components/GuiaArticle'
 
-export const metadata = {
-  title: 'Mi primer asado: guía práctica para principiantes | CalculAsado',
+export const metadata: Metadata = {
+  title: 'Mi primer asado: guía práctica para principiantes',
   description:
     'Recomendaciones honestas para tu primer asado: fuego, cantidades, cortes indulgentes y por qué conviene esperar más de lo que el ego permite.',
+  alternates: {
+    canonical: '/guias/mi-primer-asado',
+  },
 }
 
 export default function MiPrimerAsadoPage() {

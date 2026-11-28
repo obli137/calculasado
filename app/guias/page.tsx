@@ -1,10 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GUIAS } from '@/lib/guias'
 
-export const metadata = {
-  title: 'Guías del Asador | CalculAsado',
+export const metadata: Metadata = {
+  title: 'Guías del Asador',
   description:
     'Consejos prácticos para no fallarle al fuego ni a los invitados: primer asado, errores comunes, cortes, checklist y diccionario parrillero.',
+  alternates: {
+    canonical: '/guias',
+  },
 }
 
 export default function GuiasPage() {

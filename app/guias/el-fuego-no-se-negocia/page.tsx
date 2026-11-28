@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import GuiaArticle from '@/components/GuiaArticle'
 
-export const metadata = {
-  title: 'El fuego no se negocia: brasas, carbón y paciencia | CalculAsado',
+export const metadata: Metadata = {
+  title: 'El fuego no se negocia: brasas, carbón y paciencia',
   description:
     'Cómo manejar el fuego del asado: cuándo la parrilla está lista, brasas vs llama viva y tips para no convertir la carne en pira funeraria.',
+  alternates: {
+    canonical: '/guias/el-fuego-no-se-negocia',
+  },
 }
 
 export default function FuegoPage() {
