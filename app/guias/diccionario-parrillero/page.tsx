@@ -1,5 +1,6 @@
 import GuiaArticle from '@/components/GuiaArticle'
 import { DICCIONARIO_PARRILLERO } from '@/lib/humor'
+import { definedTermSetSchema } from '@/components/JsonLd'
 
 export const metadata = {
   title: 'Diccionario parrillero argentino | CalculAsado',
@@ -8,8 +9,23 @@ export const metadata = {
 }
 
 export default function DiccionarioGuiaPage() {
+  const dictionaryJsonLd = definedTermSetSchema({
+    name: 'Diccionario parrillero argentino',
+    description:
+      'Términos y definiciones del asado argentino: vacío, a punto, jugoso, cuñado y más.',
+    slug: '/guias/diccionario-parrillero',
+    terms: DICCIONARIO_PARRILLERO.map((entry) => ({
+      term: entry.termino,
+      definition: entry.definicion,
+    })),
+  })
+
   return (
-    <GuiaArticle titulo="Diccionario parrillero" slug="diccionario-parrillero">
+    <GuiaArticle
+      titulo="Diccionario parrillero"
+      slug="diccionario-parrillero"
+      extraJsonLd={[dictionaryJsonLd]}
+    >
       <h1 className="text-3xl font-bold text-gray-900">Diccionario parrillero</h1>
       <p>
         Términos que todos usan y nadie define bien. Hasta ahora.
