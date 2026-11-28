@@ -1,10 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import CarniceriasMap from '@/components/CarniceriasMap'
 
-export const metadata = {
-  title: 'Carni-radar: encontrá carnicerías cerca | CalculAsado',
+export const metadata: Metadata = {
+  title: 'Carni-radar: encontrá carnicerías cerca',
   description:
     'Mapa para ubicar carnicerías cerca tuyo. Cambiá de zona arrastrando el mapa o buscando otra dirección. Después, calculá el asado.',
+  alternates: {
+    canonical: '/carnicerias',
+  },
 }
 
 export default function CarniceriasPage() {

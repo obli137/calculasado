@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import GuiaArticle from '@/components/GuiaArticle'
 
-export const metadata = {
-  title: 'Los pecados capitales del asador | CalculAsado',
+export const metadata: Metadata = {
+  title: 'Los pecados capitales del asador',
   description:
     'Errores clásicos del asado argentino: poner la carne con fuego vivo, salar mal, abrir la parrilla cada dos minutos y cómo corregirlos.',
+  alternates: {
+    canonical: '/guias/pecados-capitales-del-asador',
+  },
 }
 
 export default function PecadosPage() {

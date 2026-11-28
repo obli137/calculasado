@@ -1,10 +1,14 @@
+import type { Metadata } from 'next'
 import GuiaArticle from '@/components/GuiaArticle'
 import { DICCIONARIO_PARRILLERO } from '@/lib/humor'
 
-export const metadata = {
-  title: 'Diccionario parrillero argentino | CalculAsado',
+export const metadata: Metadata = {
+  title: 'Diccionario parrillero argentino',
   description:
     'Qué significa vacío, a punto, jugoso, cuñado y otros términos del asado. Definiciones honestas, con humor seco y utilidad real.',
+  alternates: {
+    canonical: '/guias/diccionario-parrillero',
+  },
 }
 
 export default function DiccionarioGuiaPage() {
