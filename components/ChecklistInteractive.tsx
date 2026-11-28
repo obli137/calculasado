@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { CHECKLIST_ASADO } from '@/lib/humor'
+import { trackEvent, AnalyticsEvents } from '@/lib/analytics'
 
 export default function ChecklistInteractive() {
   const [checked, setChecked] = useState<Record<string, boolean>>({})
@@ -9,6 +10,17 @@ export default function ChecklistInteractive() {
   const done = Object.values(checked).filter(Boolean).length
   const total = CHECKLIST_ASADO.length
   const allDone = done === total
+  const trackedRef = useRef(false)
+
+  useEffect(() => {
+    if (allDone && !trackedRef.current) {
+      trackedRef.current = true
+      trackEvent(AnalyticsEvents.CHECKLIST_COMPLETAR, {
+        items_completados: done,
+        items_total: total,
+      })
+    }
+  }, [allDone, done, total])
 
   return (
     <div>

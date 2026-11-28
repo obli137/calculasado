@@ -1,5 +1,6 @@
 import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { PwaProvider } from '@/components/PwaInstall'
@@ -49,6 +50,7 @@ export default function RootLayout({
           <Footer />
         </PwaProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

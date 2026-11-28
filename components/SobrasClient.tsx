@@ -9,6 +9,7 @@ import {
   recetasParaSobras,
   LABELS_TIEMPO,
 } from '@/lib/sobras'
+import { trackEvent, AnalyticsEvents } from '@/lib/analytics'
 
 export default function SobrasClient() {
   const [kg, setKg] = useState('')
@@ -35,6 +36,12 @@ export default function SobrasClient() {
     e.preventDefault()
     if (!valido) return
     setSubmitted(true)
+    const kgRango =
+      valor < 0.25 ? 'minimo' : valor < 0.75 ? 'poco' : valor < 1.5 ? 'moderado' : 'mucho'
+    trackEvent(AnalyticsEvents.SOBRAS_CALCULAR, {
+      kg_rango: kgRango,
+      tipo_sobra: tipo,
+    })
   }
 
   return (

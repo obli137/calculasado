@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { trackEvent, AnalyticsEvents } from '@/lib/analytics'
 
 const RECURSOS = [
   {
@@ -35,6 +38,9 @@ export default function MasRecursos() {
           <li key={r.href}>
             <Link
               href={r.href}
+              onClick={() =>
+                trackEvent(AnalyticsEvents.RECURSO_CTA_CLICK, { destino: r.href })
+              }
               className="block rounded-md border border-gray-200 bg-white px-4 py-3 hover:border-red-200 hover:bg-red-50"
             >
               <span className="font-medium text-red-700">{r.titulo}</span>
