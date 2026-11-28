@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { GUIAS } from '@/lib/guias'
+import GuiaViewTracker from '@/components/GuiaViewTracker'
 
 type Props = {
   children: ReactNode
@@ -13,6 +14,7 @@ export default function GuiaArticle({ children, titulo, slug }: Props) {
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-8">
+      <GuiaViewTracker slug={slug} />
       <p className="text-sm text-gray-500">
         <Link href="/guias" className="text-red-600 hover:underline">
           Guías del Asador

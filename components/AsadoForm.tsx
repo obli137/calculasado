@@ -9,6 +9,7 @@ import {
   mensajeWhatsapp,
   pickRandom,
 } from '@/lib/humor';
+import { trackEvent, AnalyticsEvents } from '@/lib/analytics';
 import MasRecursos from '@/components/MasRecursos';
 import { AddToHomeCard } from '@/components/PwaInstall';
 
@@ -164,6 +165,16 @@ export default function AsadoForm() {
     setFraseResultado(
       fraseSegunInvitados(total) ?? pickRandom(FRASES_AL_CALCULAR)
     );
+    const hombres = parseCount(formData.cantidadHombres);
+    const mujeres = parseCount(formData.cantidadMujeres);
+    const ninos = parseCount(formData.cantidadNinos);
+    trackEvent(AnalyticsEvents.CALCULAR_ASADO, {
+      total_invitados: total,
+      hombres,
+      mujeres,
+      ninos,
+      modalidad: formData.alPan ? 'al_pan' : 'al_plato',
+    });
   };
 
   const huirVegano = () => {
@@ -212,6 +223,11 @@ export default function AsadoForm() {
       carne: resultado.carne.toFixed(2),
       embutidos: resultado.embutidos,
       pan: formData.alPan && resultado.pan > 0 ? resultado.pan : undefined,
+    });
+
+    trackEvent(AnalyticsEvents.COMPARTIR_WHATSAPP, {
+      total_invitados: totalPersonas,
+      modalidad: formData.alPan ? 'al_pan' : 'al_plato',
     });
 
     window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, '_blank');

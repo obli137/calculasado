@@ -17,6 +17,7 @@ import {
   SEARCH_RADIUS_METERS,
   distanceMeters,
 } from '@/lib/maps'
+import { trackEvent, AnalyticsEvents } from '@/lib/analytics'
 
 export type Carniceria = {
   placeId: string
@@ -100,6 +101,10 @@ export default function CarniceriasMap() {
           setStatusMsg(
             'En esta zona no hay carni. Hay desolación y delivery. Probá mover el mapa un par de cuadras.'
           )
+          trackEvent(AnalyticsEvents.CARNICERIAS_BUSCAR, {
+            tiene_resultados: false,
+            cantidad_resultados: 0,
+          })
           return
         }
 
@@ -120,6 +125,10 @@ export default function CarniceriasMap() {
         setStatusMsg(
           `${mapped.length} posible${mapped.length === 1 ? '' : 's'} proveedor${mapped.length === 1 ? '' : 'es'} de felicidad`
         )
+        trackEvent(AnalyticsEvents.CARNICERIAS_BUSCAR, {
+          tiene_resultados: true,
+          cantidad_resultados: mapped.length,
+        })
       }
     )
   }, [])
@@ -204,6 +213,9 @@ export default function CarniceriasMap() {
   const openMarker = useCallback((item: Carniceria) => {
     setSelected(item)
     setDetails(null)
+    trackEvent(AnalyticsEvents.CARNICERIAS_SELECCIONAR, {
+      tiene_rating: item.rating != null,
+    })
 
     const service = placesRef.current
     if (!service) return
